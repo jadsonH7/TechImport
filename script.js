@@ -4,7 +4,7 @@ const write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}ca
 let D=window.LOJA;
 const idb=(mode,fn)=>new Promise(ok=>{try{const o=indexedDB.open('loja',1);o.onupgradeneeded=()=>o.result.createObjectStore('d');o.onerror=()=>ok(null);o.onsuccess=()=>{const t=o.result.transaction('d',mode),r=fn(t.objectStore('d'));t.oncomplete=()=>ok(r.result??true);t.onerror=t.onabort=()=>ok(null)}}catch(e){ok(null)}});
 /* limpa valores de exemplo de rascunhos antigos */
-function clean(d){if(d.end==='2026-12-31T23:59')d.end='';d.items.forEach(p=>{if(p.promo==='Oferta de teste'){p.promo='';p.old=''}['tt','sh','ml'].forEach(k=>{if(['https://www.tiktok.com/','https://shopee.com.br/','https://www.mercadolivre.com.br/'].includes(p[k]))p[k]=''})});return d}
+function clean(d){d.items.forEach(p=>{if(p.promo==='Oferta de teste'){p.promo='';p.old=''}['tt','sh','ml'].forEach(k=>{if(['https://www.tiktok.com/','https://shopee.com.br/','https://www.mercadolivre.com.br/'].includes(p[k]))p[k]=''})});return d}
 const ready=PAGE==='admin'||!D.pub?idb('readonly',s=>s.get('loja')).then(d=>{D=clean(d&&d.items?d:read('loja2',D))}):Promise.resolve();
 let cart=read('cart',[]),favs=read('favs',[]);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -126,7 +126,7 @@ function footer(author){
 ready.then(()=>{
 /* TESTE VISUAL: só no computador (arquivo local, localhost ou prévia). No site publicado nada disto aparece. */
 const LOCAL=window.PREVIA||location.protocol==='file:'||['localhost','127.0.0.1'].includes(location.hostname);
-if(LOCAL&&PAGE==='index')D={...D,items:D.items.map(p=>({...p,sales:p.sales||500+p.id*137%501,rating:p.rating||4.5+p.id%5/10,stock:String(p.stock??'')!==''?p.stock:String(6+p.id*7%40),old:p.old||(p.id%3===1?(p.price*1.4).toFixed(2):'')}))};
+if(LOCAL&&PAGE==='index')D={...D,end:D.end||'2026-12-31T23:59',items:D.items.map(p=>({...p,sales:p.sales||500+p.id*137%501,rating:p.rating||4.5+p.id%5/10,stock:String(p.stock??'')!==''?p.stock:String(6+p.id*7%40),old:p.old||(p.id%3===1?(p.price*1.4).toFixed(2):'')}))};
 const theme=t=>document.documentElement.dataset.theme=t;theme(read('theme','light'));
 $('theme').onclick=()=>{const t=document.documentElement.dataset.theme==='dark'?'light':'dark';theme(t);write('theme',t)};
 const author=document.querySelector('meta[name=author]')?.content;$('logo').textContent=D.name;footer(author);

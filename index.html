@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Acessórios tech</title>
+<!-- TEMA, AUTOR e compartilhamento: troque pelos seus dados -->
+<meta name="theme-color" content="#0a1033">
+<meta name="author" content="">
+<meta name="description" content="Fones, capinhas e carregadores com compra pelo TikTok Shop, Shopee e Mercado Livre.">
+<meta property="og:title" content="Acessórios tech">
+<meta property="og:type" content="website">
+<meta property="og:image" content="img/slide1.svg">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<link rel="stylesheet" href="style.css">
+<!-- ===== RASTREAMENTO: cole seus IDs entre as aspas ===== -->
+<meta name="google-site-verification" content="">
+<script>
+const IDS={
+ meta:'',   /* Meta (Facebook/Instagram) Pixel */
+ tiktok:'', /* TikTok Pixel */
+ ga:''      /* Google Analytics, ex.: G-XXXXXXX */
+};
+/* rastreamento: só carrega com ID preenchido e consentimento */
+const load=src=>{const s=document.createElement('script');s.async=true;s.src=src;document.head.append(s)};
+function pixels(){
+ if(IDS.meta){const f=window.fbq=function(){f.callMethod?f.callMethod(...arguments):f.queue.push(arguments)};f.queue=[];f.loaded=true;f.version='2.0';f.push=f;fbq('init',IDS.meta);fbq('track','PageView');load('https://connect.facebook.net/en_US/fbevents.js')}
+ if(IDS.tiktok){const q=window.ttq=[],id=IDS.tiktok;window.TiktokAnalyticsObject='ttq';['page','track'].forEach(m=>q[m]=(...a)=>q.push([m,...a]));q._i={[id]:[]};q._t={[id]:Date.now()};q._o={[id]:{}};q.page();load('https://analytics.tiktok.com/i18n/pixel/events.js?sdkid='+encodeURIComponent(id)+'&lib=ttq')}
+ if(IDS.ga){window.dataLayer=[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config',IDS.ga);load('https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(IDS.ga))}
+}
+</script>
+<script src defer="produtos.js"></script>
+<script src defer="script.js"></script>
+<script src defer="auth.js"></script>
+</head>
+<body data-page="index">
+<header><div class="bar"><a class="logo" id="logo" href="#"></a><input id="search" type="search" placeholder="Buscar na loja" aria-label="Buscar produto"><button id="theme" aria-label="Mudar tema"><i class="bi bi-moon-stars" aria-hidden="true"></i></button><button id="user" aria-label="Entrar ou cadastrar"></button><a id="adminBtn" href="admin.html" aria-label="Administrador" hidden><i class="bi bi-gear"></i></a><button id="cartBtn" aria-label="Carrinho"><i class="bi bi-cart3" aria-hidden="true"></i><b id="count">0</b></button></div><nav id="menu"></nav></header><main><section id="view" hidden></section><div id="catalog"><div id="timer" hidden></div><section class="hero"><div class="slider"><div class="track" id="track"><a href="#todos"><picture><source media="(max-aspect-ratio:1/1)" srcset="img/slide1m.svg"><img src="img/slide1.svg" alt="Sua loja tech: Fones, capinhas e mais"></picture></a><a href="#cat-fones"><picture><source media="(max-aspect-ratio:1/1)" srcset="img/slide2m.svg"><img src="img/slide2.svg" alt="Fones: Som sem fio no seu bolso"></picture></a><a href="#cat-capinhas"><picture><source media="(max-aspect-ratio:1/1)" srcset="img/slide3m.svg"><img src="img/slide3.svg" alt="Capinhas: Proteção com estilo"></picture></a><a href="#cat-carregadores"><picture><source media="(max-aspect-ratio:1/1)" srcset="img/slide4m.svg"><img src="img/slide4.svg" alt="Carregadores: Bateria cheia mais rápido"></picture></a></div><button class="arrow prev" aria-label="Anterior"><i class="bi bi-chevron-left" aria-hidden="true"></i></button><button class="arrow next" aria-label="Próximo"><i class="bi bi-chevron-right" aria-hidden="true"></i></button><div id="dots"></div></div></section><div id="icons"></div><h1 id="heading">Todos</h1><div class="grid masonry" id="grid"></div><section id="reviews"></section></div></main>
+<footer id="foot"></footer>
+<dialog id="sheet"></dialog>
+<div id="tabs"><a href="#"><i class="bi bi-shop" aria-hidden="true"></i><span>Loja</span></a><a href="#promocoes"><i class="bi bi-fire" aria-hidden="true"></i><span>Ofertas</span></a><a href="#favoritos"><i class="bi bi-heart" aria-hidden="true"></i><span>Favoritos</span></a><a href="#carrinho"><i class="bi bi-cart3" aria-hidden="true"></i><span>Carrinho</span></a></div>
+<div id="toast" role="status"></div>
+</body>
+</html>

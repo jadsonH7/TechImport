@@ -7,7 +7,7 @@ const start=u=>write(KEY,{name:u.name,email:u.email,exp:Date.now()+DAYS*864e5});
 async function register(name,email,pw){const users=read('usuarios',{});if(users[email])throw Error('Este e-mail já tem cadastro. Faça login.');
  const salt=crypto.randomUUID();users[email]={name,email,salt,hash:await hash(pw,salt)};if(!write('usuarios',users))throw Error('Não foi possível salvar neste navegador.');start(users[email])}
 async function login(email,pw){const u=read('usuarios',{})[email];if(!u||u.hash!==await hash(pw,u.salt))throw Error('E-mail ou senha incorretos.');start(u)}
-const ADMIN='86b06257d7057bdbb7fe3ae2db6483d245c0732777c773b5e72d595cf01a1fda';
+const ADMIN='08d89d37148aa295064522d3cc7d92d33c1adcaf22e2480e1815d0101f469699';
 const isAdmin=async()=>{const s=session();if(!s)return false;const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s.email));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')===ADMIN};
 const field=(icon,attrs)=>`<label class="inp">${bi(icon)}<input ${attrs} required></label>`;
 async function account(novo){const s=session();
